@@ -10,6 +10,7 @@ import { generateIfDue, generationStatus, setSuggestionsEnabled, suggestionsEnab
 import { generateUniquePersonSlug } from '../services/personService'
 import { isFollowerPlatform, refreshNewAccounts } from '../services/followerService'
 import { normalizeHandle } from '../utils/socialHandle'
+import { fitText } from '../utils/fitText'
 import { sendError, sendSuccess } from '../utils/apiResponse'
 import { AppError } from '../utils/AppError'
 import { env } from '../config/env'
@@ -117,7 +118,7 @@ async function approveOne(suggestion: ISuggestion) {
     if (found) ({ photoUrl, photoCredit } = await storeFoundPhoto(found))
   }
   const person = await Person.create({
-    name: suggestion.name, slug, headline: suggestion.headline, bio: suggestion.bio, photoUrl, photoCredit, websiteUrl: suggestion.websiteUrl, country: suggestion.country || undefined, professions, industries, topics, socialAccounts,
+    name: fitText(suggestion.name, 120), slug, headline: fitText(suggestion.headline, 160), bio: fitText(suggestion.bio, 3000) || undefined, photoUrl, photoCredit, websiteUrl: suggestion.websiteUrl, country: suggestion.country || undefined, professions, industries, topics, socialAccounts,
     sourceRecords: (sources.length ? sources : [undefined]).map((url) => ({ sourceType: 'public_web', url, note: 'AI suggested', retrievedAt: new Date() })), visibility: 'visible',
   })
   await refreshNewAccounts(person)

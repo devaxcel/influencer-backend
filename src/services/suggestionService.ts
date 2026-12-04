@@ -5,6 +5,7 @@ import { Person } from '../models/Person'
 import { env } from '../config/env'
 import type { FollowerPlatform } from '../constants/people'
 import { handleFromUrl, handleLooksLikeName } from '../utils/socialHandle'
+import { fitText } from '../utils/fitText'
 import { tavilyFollowers } from './followers/tavily'
 import { canonicalYoutube, youtubeChannel } from './followers/youtube'
 
@@ -567,7 +568,8 @@ async function buildGroup(_cycle: number, rotation: number, userCountry: string)
       category: candidate.category,
       scope: country === userCountry ? ('national' as const) : ('international' as const),
       country,
-      headline: candidate.headline?.trim() || CATEGORY_CONFIG[candidate.category].label,
+      // Profile headline 160 se lambi nahi ho sakti: pehle approve par "Person validation failed" aata tha
+      headline: fitText(candidate.headline, 150) || CATEGORY_CONFIG[candidate.category].label,
       reason: candidate.reason?.trim() || `${CATEGORY_CONFIG[candidate.category].label}, verified on ${accounts.map((a) => a.platform).join(', ')}`,
       photoUrl,
       username: top.handle,

@@ -1,8 +1,5 @@
 import mongoose from 'mongoose'
 import { env } from './env'
-import { migrateLegacyClaims } from '../models/ProfileClaim'
-import { migrateLegacyBusinessRoles } from '../models/User'
-import { syncVerifiedWithClaims } from '../services/personModerationService'
 
 // Vercel pe har request naya function chala sakti hai, is liye connection
 // ko cache karte hain taake har dafa naya connection na bane
@@ -18,14 +15,10 @@ export async function connectDB() {
     throw new Error('MONGO_URI is not set in the environment')
   }
 
+  // Purani data ki safai (migrations) yahan nahi: wo roz ek dafa cron mein chalti hai (services/maintenance.ts),
+  // warna har cold start pe CPU lagta tha
   connectionPromise = mongoose
     .connect(env.mongoUri)
-    // Har naye connection pe purane claims naye status mein (pehli request se pehle)
-    .then(async (connection) => {
-      // Teeno alag collections pe hain, is liye ek saath (cold start jaldi)
-      await Promise.all([migrateLegacyClaims(), migrateLegacyBusinessRoles(), syncVerifiedWithClaims()])
-      return connection
-    })
     .catch((error) => {
       connectionPromise = null
       throw error

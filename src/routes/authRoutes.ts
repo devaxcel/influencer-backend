@@ -16,6 +16,7 @@ import {
 } from '../controllers/passwordResetController'
 import { captchaConfig, googleConfig, googleLogin, googleRegister } from '../controllers/googleAuthController'
 import { validate } from '../middlewares/validate'
+import { cachePublic } from '../middlewares/cachePublic'
 import { requireAuth } from '../middlewares/requireAuth'
 import { loginLimiter, otpLimiter, passwordResetLimiter, registerLimiter } from '../middlewares/rateLimit'
 import { loginSchema, registerSchema } from '../validators/authValidator'
@@ -25,8 +26,8 @@ const router = Router()
 router.post('/register', registerLimiter, validate(registerSchema), register)
 router.post('/login', loginLimiter, validate(loginSchema), login)
 // Google se login / signup
-router.get('/google/config', googleConfig)
-router.get('/captcha/config', captchaConfig)
+router.get('/google/config', cachePublic(60, 300), googleConfig)
+router.get('/captcha/config', cachePublic(60, 300), captchaConfig)
 router.post('/google/login', loginLimiter, googleLogin)
 router.post('/google/register', registerLimiter, googleRegister)
 router.post('/refresh', refresh)

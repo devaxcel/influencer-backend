@@ -35,8 +35,9 @@ function personUpdateAction(req: Request) {
   return 'person.update'
 }
 
-// Mehman: CDN ka jawab zyada se zyada 10s purana (verified / claimed jaldi dikhe)
-router.get('/', cachePublic(10, 20), listPeople)
+// Mehman: CDN ka jawab zyada se zyada 60s purana (verified / claimed ek minute mein dikhe; admin "_fresh" se foran).
+// Kam traffic pe lamba cache = kam function chalte = kam Vercel CPU
+router.get('/', cachePublic(60, 300), listPeople)
 // /:slug se pehle: is hafte ke maqbool profiles, aur profile view ki ginti
 router.get('/featured-week', cachePublic(300, 600), getFeaturedWeek)
 router.post('/:slug/view', trackProfileView)
@@ -46,8 +47,8 @@ router.put('/:id/photo', requireAuth, uploadImage, uploadPersonPhoto)
 router.delete('/:id/photo', requireAuth, removePersonPhoto)
 // Followers abhi dobara lao (maalik / manager / admin, ghante mein ek dafa)
 router.post('/:id/refresh-followers', requireAuth, refreshPersonFollowers)
-router.get('/:slug/reviews', cachePublic(10, 20), listPersonReviews)
-router.get('/:slug', cachePublic(10, 20), getPersonBySlug)
+router.get('/:slug/reviews', cachePublic(60, 300), listPersonReviews)
+router.get('/:slug', cachePublic(60, 300), getPersonBySlug)
 router.post(
   '/',
   requireAuth,

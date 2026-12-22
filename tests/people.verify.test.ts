@@ -52,7 +52,7 @@ describe('public profile caching', () => {
   it('lets the CDN cache guests briefly but never a _fresh request', async () => {
     const request = (await import('supertest')).default
     const guest = await request(app).get('/api/people')
-    expect(guest.headers['cdn-cache-control']).toBe('max-age=10, stale-while-revalidate=20')
+    expect(guest.headers['cdn-cache-control']).toBe('max-age=60, stale-while-revalidate=300')
     const fresh = await request(app).get('/api/people?_fresh=123')
     expect(fresh.status).toBe(200)
     expect(fresh.headers['cdn-cache-control']).toBeUndefined()

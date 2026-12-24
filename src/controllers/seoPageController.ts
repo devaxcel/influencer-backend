@@ -83,6 +83,22 @@ async function aboutPage(lang: Lang): Promise<Built> {
   }
 }
 
+// Pricing / privacy / terms: pehle in pe home page ka title aur text jata tha
+function infoPage(name: 'pricing' | 'privacy' | 'terms', lang: Lang): Built {
+  const title = t(`${name}Title`, lang, { b: brand() })
+  const description = t(`${name}Desc`, lang, { b: brand() })
+  return {
+    path: `/${name}`,
+    title,
+    description,
+    bodyHtml: `<main>
+      <h1>${e(title.split(' | ')[0])}</h1>
+      <p>${e(description)}</p>
+      <p>${link(lang, '/', brand())} · ${link(lang, '/search', 'Find talent')} · ${link(lang, '/about', `About ${brand()}`)}</p>
+    </main>`,
+  }
+}
+
 async function talentPage(path: '/search' | '/browse', lang: Lang): Promise<Built> {
   const [people, total] = await Promise.all([
     Person.find({ visibility: 'visible' })
@@ -298,6 +314,9 @@ const PAGES: Record<string, Builder> = {
   about: (_req, lang) => aboutPage(lang),
   search: (_req, lang) => talentPage('/search', lang),
   browse: (_req, lang) => talentPage('/browse', lang),
+  pricing: async (_req, lang) => infoPage('pricing', lang),
+  privacy: async (_req, lang) => infoPage('privacy', lang),
+  terms: async (_req, lang) => infoPage('terms', lang),
   managers: (_req, lang) => directoryPage('managers', lang),
   businesses: (_req, lang) => directoryPage('businesses', lang),
   campaigns: (_req, lang) => campaignsPage(lang),

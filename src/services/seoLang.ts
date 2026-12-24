@@ -57,6 +57,36 @@ const TEXT = {
     ur: '{b} ایک مارکیٹ پلیس ہے جہاں کاروبار دنیا بھر کے تخلیق کاروں، صحافیوں، مقررین اور ماہرین کو تلاش، جانچ اور ہائر کرتے ہیں: تصدیق شدہ پروفائل، اصل رسائی اور دستخط شدہ ڈیجیٹل معاہدے۔',
     ar: '{b} سوق يجد فيه أصحاب الأعمال صنّاع محتوى وصحفيين ومتحدثين وخبراء حول العالم ويتحققون منهم ويوظّفونهم، مع ملفات موثّقة ووصول حقيقي واتفاقيات رقمية موقّعة.',
   },
+  pricingTitle: {
+    en: 'Pricing and Plans | {b}',
+    ur: 'قیمتیں اور پلانز | {b}',
+    ar: 'الأسعار والخطط | {b}',
+  },
+  pricingDesc: {
+    en: '{b} plans for businesses, talent managers and talent. It is free to start: compare what each plan includes.',
+    ur: 'کاروبار، ٹیلنٹ مینیجرز اور ٹیلنٹ کے لیے {b} کے پلانز۔ آغاز مفت ہے: دیکھیں ہر پلان میں کیا شامل ہے۔',
+    ar: 'خطط {b} للشركات ومديري المواهب وأصحاب المواهب. البدء مجاني: قارن ما تتضمنه كل خطة.',
+  },
+  privacyTitle: {
+    en: 'Privacy Policy | {b}',
+    ur: 'رازداری کی پالیسی | {b}',
+    ar: 'سياسة الخصوصية | {b}',
+  },
+  privacyDesc: {
+    en: 'How {b} collects, uses and protects your information, and how to ask for your profile or data to be corrected or removed.',
+    ur: '{b} آپ کی معلومات کیسے جمع، استعمال اور محفوظ کرتا ہے، اور اپنا پروفائل یا ڈیٹا درست یا حذف کروانے کا طریقہ۔',
+    ar: 'كيف تجمع {b} معلوماتك وتستخدمها وتحميها، وكيف تطلب تصحيح ملفك أو بياناتك أو حذفها.',
+  },
+  termsTitle: {
+    en: 'Terms of Service | {b}',
+    ur: 'استعمال کی شرائط | {b}',
+    ar: 'شروط الخدمة | {b}',
+  },
+  termsDesc: {
+    en: 'The rules for using {b}: accounts, public profiles, hire requests, campaigns, agreements and payments.',
+    ur: '{b} استعمال کرنے کے اصول: اکاؤنٹس، عوامی پروفائل، ہائر ریکویسٹ، مہمات، معاہدے اور ادائیگیاں۔',
+    ar: 'قواعد استخدام {b}: الحسابات والملفات العامة وطلبات التوظيف والحملات والاتفاقيات والمدفوعات.',
+  },
   searchTitle: {
     en: 'Find Creators, Journalists, Speakers & Experts | {b}',
     ur: 'تخلیق کار، صحافی، مقررین اور ماہرین تلاش کریں | {b}',
